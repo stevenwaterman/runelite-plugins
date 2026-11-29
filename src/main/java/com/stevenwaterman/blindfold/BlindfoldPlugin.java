@@ -180,6 +180,7 @@ public class BlindfoldPlugin extends Plugin
 	{
 		enabled = true;
 		overlayManager.add(overlay);
+		overlayManager.add(overlay.snapshotOverlay);
 		clientThread.invokeLater(() ->
 			{
 				renderCallbackManager.register(rcb);
@@ -201,6 +202,7 @@ public class BlindfoldPlugin extends Plugin
 	{
 		enabled = false;
 		overlayManager.remove(overlay);
+		overlayManager.remove(overlay.snapshotOverlay);
 
 		clientThread.invoke(() ->
 			{
