@@ -179,7 +179,7 @@ public class BlindfoldPlugin extends Plugin
 	private void turnOn()
 	{
 		enabled = true;
-		overlayManager.add(overlay);
+		overlay.overlays.forEach(overlayManager::add);
 		clientThread.invokeLater(() ->
 			{
 				renderCallbackManager.register(rcb);
@@ -200,7 +200,7 @@ public class BlindfoldPlugin extends Plugin
 	private void turnOff()
 	{
 		enabled = false;
-		overlayManager.remove(overlay);
+		overlay.overlays.forEach(overlayManager::remove);
 
 		clientThread.invoke(() ->
 			{
