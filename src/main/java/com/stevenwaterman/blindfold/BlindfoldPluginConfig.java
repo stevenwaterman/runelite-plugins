@@ -59,7 +59,7 @@ public interface BlindfoldPluginConfig extends Config
 	@ConfigItem(
 			keyName = "enableTerrain",
 			name = "Show Terrain",
-			description = "Disable this to hide the terrain / landscape.",
+			description = "Disable this to hide the terrain / landscape.<br>Without GPU, terrain and scenery are only shown if both are enabled.",
 			position = 2
 	)
 	default boolean enableTerrain()
@@ -70,7 +70,7 @@ public interface BlindfoldPluginConfig extends Config
 	@ConfigItem(
 			keyName = "enableScenery",
 			name = "Show Scenery",
-			description = "Disable this to hide the static scenery.",
+			description = "Disable this to hide the static scenery.<br>Without GPU, terrain and scenery are only shown if both are enabled.",
 			position = 3
 	)
 	default boolean enableScenery()
@@ -81,7 +81,7 @@ public interface BlindfoldPluginConfig extends Config
 	@ConfigItem(
 			keyName = "enableEntities",
 			name = "Show Entities",
-			description = "Disable this to hide NPCs, Players, projectiles, and ground items.",
+			description = "Disable this to hide NPCs, Players, projectiles, and ground items.<br>Without GPU, only NPCs and Players can be shown.",
 			position = 4
 	)
 	default boolean enableEntities()
