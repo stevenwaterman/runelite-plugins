@@ -29,7 +29,7 @@ public class BlindfoldOverlay extends Overlay
 
 	@Override
 	public Dimension render(Graphics2D g) {
-		if (client.isGpu() && !config.enableUi())
+		if (!config.enableUi())
 		{
 			var bounds = g.getClipBounds();
 			g.setBackground(TRANSPARENT);

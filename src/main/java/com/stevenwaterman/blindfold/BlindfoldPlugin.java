@@ -57,7 +57,7 @@ import net.runelite.client.util.HotkeyListener;
 
 @PluginDescriptor(
 	name = "Blindfold",
-	description = "Stops things rendering (requires GPU)",
+	description = "Stops things rendering",
 	tags = {"blindfold", "blind", "black", "greenscreen", "render"}
 )
 @Slf4j
@@ -77,6 +77,9 @@ public class BlindfoldPlugin extends Plugin
 
 	@Inject
 	private BlindfoldOverlay overlay;
+
+	@Inject
+	private BlindfoldCpuOverlay cpuOverlay;
 
 	@Inject
 	private RenderCallbackManager renderCallbackManager;
@@ -180,6 +183,7 @@ public class BlindfoldPlugin extends Plugin
 	{
 		enabled = true;
 		overlayManager.add(overlay);
+		overlayManager.add(cpuOverlay);
 		clientThread.invokeLater(() ->
 			{
 				renderCallbackManager.register(rcb);
@@ -201,6 +205,7 @@ public class BlindfoldPlugin extends Plugin
 	{
 		enabled = false;
 		overlayManager.remove(overlay);
+		overlayManager.remove(cpuOverlay);
 
 		clientThread.invoke(() ->
 			{
